@@ -54,5 +54,5 @@ if ($sent) {
 
 redirect_with_flash(
     'error',
-    'E-posta sunucusu şu an gönderimi tamamlayamadı. Lütfen bariscandasci.com üzerinden veya doğrudan e-posta ile ulaşın.'
+    'E-posta sunucusu şu an gönderimi tamamlayamadı. Lütfen bariscandasci1@gmail.com üzerinden veya doğrudan e-posta ile ulaşın.'
 );

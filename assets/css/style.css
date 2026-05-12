@@ -1,4 +1,3 @@
-/* Kişisel site — yalnızca HTML/CSS/JS/PHP */
 :root {
   --bg: #f8fafc;
   --bg-elevated: #ffffff;
@@ -61,7 +60,6 @@ a:hover {
   margin-inline: auto;
 }
 
-/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -148,7 +146,6 @@ a:hover {
   }
 }
 
-/* Hero */
 .hero {
   padding: 3.5rem 0 3rem;
   border-bottom: 1px solid var(--border);
@@ -226,7 +223,6 @@ a:hover {
   border: 1px solid rgba(37, 99, 235, 0.2);
 }
 
-/* Sections */
 section {
   padding: 2.75rem 0;
   border-bottom: 1px solid var(--border);
@@ -305,7 +301,6 @@ h2 {
   }
 }
 
-/* Contact */
 .contact-links {
   display: flex;
   flex-wrap: wrap;
@@ -403,7 +398,6 @@ textarea {
   color: var(--accent);
 }
 
-/* Footer */
 .site-footer {
   padding: 2rem 0 2.5rem;
   color: var(--text-muted);
@@ -411,7 +405,7 @@ textarea {
   text-align: center;
 }
 
-/* Animasyon (JS ile sınıf eklenince) */
+
 .fade-in {
   opacity: 0;
   transform: translateY(8px);
