@@ -43,4 +43,15 @@
       el.classList.add('is-visible');
     });
   }
+
+  var contactForm = document.querySelector('form.form-grid[action*="contact.php"]');
+  if (contactForm) {
+    contactForm.addEventListener('submit', function () {
+      var submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn && !submitBtn.disabled) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Gönderiliyor…';
+      }
+    });
+  }
 })();

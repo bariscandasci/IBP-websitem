@@ -17,6 +17,17 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+if (trim((string) ($_POST['hp_company'] ?? '')) !== '') {
+    header('Location: index.php', true, 302);
+    exit;
+}
+
+$csrf = (string) ($_POST['csrf_token'] ?? '');
+$session_csrf = (string) ($_SESSION['csrf_token'] ?? '');
+if ($session_csrf === '' || !hash_equals($session_csrf, $csrf)) {
+    redirect_with_flash('error', 'Oturum doğrulanamadı. Lütfen sayfayı yenileyip tekrar deneyin.');
+}
+
 $name = trim((string) ($_POST['name'] ?? ''));
 $email = trim((string) ($_POST['email'] ?? ''));
 $message = trim((string) ($_POST['message'] ?? ''));
@@ -34,8 +45,8 @@ if ($message === '' || mb_strlen($message) > 4000) {
 }
 
 $safeName = preg_replace("/[\r\n]+/", ' ', $name);
-$subject = 'Web sitesi iletisim: ' . $safeName;
-$body = "Gonderen: {$name}\nE-posta: {$email}\n\n" . $message;
+$subject = 'Web sitesi iletişim: ' . $safeName;
+$body = "Gönderen: {$name}\nE-posta: {$email}\n\n" . $message;
 $host = $_SERVER['SERVER_NAME'] ?? 'localhost';
 $headers = [
     'MIME-Version: 1.0',

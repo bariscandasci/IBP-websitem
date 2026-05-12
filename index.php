@@ -5,6 +5,18 @@ session_start();
 
 require __DIR__ . '/includes/config.php';
 
+if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf_token = $_SESSION['csrf_token'];
+
+$is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (isset($_SERVER['SERVER_PORT']) && (string) $_SERVER['SERVER_PORT'] === '443');
+$request_host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$og_scheme = $is_https ? 'https' : 'http';
+$script_name = (string) ($_SERVER['SCRIPT_NAME'] ?? '/index.php');
+$og_page_url = $og_scheme . '://' . $request_host . $script_name;
+
 $flash = $_SESSION['contact_flash'] ?? null;
 unset($_SESSION['contact_flash']);
 ?>
@@ -14,7 +26,15 @@ unset($_SESSION['contact_flash']);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="<?= htmlspecialchars($site_name, ENT_QUOTES, 'UTF-8') ?> — <?= htmlspecialchars($site_tagline, ENT_QUOTES, 'UTF-8') ?>">
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:title" content="<?= htmlspecialchars($site_name, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:description" content="<?= htmlspecialchars($site_tagline, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="<?= htmlspecialchars($og_page_url, ENT_QUOTES, 'UTF-8') ?>">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
   <title><?= htmlspecialchars($site_name, ENT_QUOTES, 'UTF-8') ?></title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-size='15' font-family='system-ui,sans-serif' font-weight='700'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -140,6 +160,11 @@ unset($_SESSION['contact_flash']);
         </div>
 
         <form class="form-grid" method="post" action="contact.php" novalidate>
+          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8') ?>">
+          <div class="contact-hp" aria-hidden="true">
+            <label for="hp_company">Şirket</label>
+            <input id="hp_company" name="hp_company" type="text" tabindex="-1" autocomplete="off" value="">
+          </div>
           <div>
             <label for="name">Ad Soyad</label>
             <input id="name" name="name" type="text" autocomplete="name" required maxlength="120">
