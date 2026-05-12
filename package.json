@@ -1,10 +1,10 @@
 {
   "name": "ibp-websitem",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Kişisel site — Vercel için statik HTML + api/contact (Web3Forms)",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "php -S 127.0.0.1:8090 -t ."
   },
   "repository": {
     "type": "git",
@@ -13,7 +13,9 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
   "bugs": {
     "url": "https://github.com/bariscandasci/IBP-websitem/issues"
   },

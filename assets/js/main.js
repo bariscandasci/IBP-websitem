@@ -1,6 +1,36 @@
 (function () {
   'use strict';
 
+  var footerYear = document.getElementById('footer-year');
+  if (footerYear) {
+    footerYear.textContent = String(new Date().getFullYear());
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var contactState = params.get('contact');
+  if (contactState === 'ok' || contactState === 'err' || contactState === 'config') {
+    var mount = document.getElementById('contact-flash-mount');
+    if (mount) {
+      var text =
+        contactState === 'ok'
+          ? 'Teşekkürler! Mesajınız alındı. En kısa sürede dönüş yapacağım.'
+          : contactState === 'config'
+            ? 'İletişim sunucusu yapılandırılmamış (WEB3FORMS_ACCESS_KEY). Vercel ortam değişkenini ekleyin veya bariscandasci1@gmail.com ile yazın.'
+            : 'Gönderim tamamlanamadı. Lütfen bilgileri kontrol edip tekrar deneyin veya doğrudan e-posta ile ulaşın.';
+      var typeClass = contactState === 'ok' ? 'alert-success' : 'alert-error';
+      var div = document.createElement('div');
+      div.className = 'alert ' + typeClass;
+      div.setAttribute('role', 'status');
+      div.textContent = text;
+      mount.appendChild(div);
+    }
+    params.delete('contact');
+    var hash = window.location.hash || '';
+    var qs = params.toString();
+    var clean = window.location.pathname + (qs ? '?' + qs : '') + hash;
+    window.history.replaceState(null, '', clean);
+  }
+
   var navToggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.nav');
   var navLinks = document.querySelectorAll('.nav-list a');
@@ -44,7 +74,9 @@
     });
   }
 
-  var contactForm = document.querySelector('form.form-grid[action*="contact.php"]');
+  var contactForm = document.querySelector(
+    'form.form-grid[action*="/api/contact"], form.form-grid[action*="contact.php"]'
+  );
   if (contactForm) {
     contactForm.addEventListener('submit', function () {
       var submitBtn = contactForm.querySelector('button[type="submit"]');
